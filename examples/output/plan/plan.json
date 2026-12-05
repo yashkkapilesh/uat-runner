@@ -1,0 +1,3632 @@
+{
+  "version": "0.1.0",
+  "mode": "plan",
+  "plan": {
+    "features": [
+      {
+        "name": "Basket and checkout",
+        "file": "examples/checkout.feature",
+        "description": "As a Larder customer I want to fill a basket, use a promo code and book a delivery slot.",
+        "source": "gherkin",
+        "scenarios": [
+          {
+            "id": "S1",
+            "name": "Add an item to the basket",
+            "feature": "Basket and checkout",
+            "file": "examples/checkout.feature",
+            "line": 8,
+            "tags": [
+              "@shop"
+            ],
+            "raw": [
+              {
+                "text": "I am on the home page",
+                "kind": "given",
+                "keyword": "Given",
+                "line": 6,
+                "match": {
+                  "type": "goto",
+                  "args": [
+                    "home"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I click \"Add Oat milk\"",
+                "kind": "when",
+                "keyword": "When",
+                "line": 9,
+                "match": {
+                  "type": "click",
+                  "args": [
+                    "Add Oat milk"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I click \"Basket\"",
+                "kind": "when",
+                "keyword": "And",
+                "line": 10,
+                "match": {
+                  "type": "click",
+                  "args": [
+                    "Basket"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I should see \"1 × Oat milk\"",
+                "kind": "then",
+                "keyword": "Then",
+                "line": 11,
+                "match": {
+                  "type": "see",
+                  "args": [
+                    "1 × Oat milk"
+                  ],
+                  "role": "check"
+                }
+              },
+              {
+                "text": "I should see \"Subtotal £1.80\"",
+                "kind": "then",
+                "keyword": "And",
+                "line": 12,
+                "match": {
+                  "type": "see",
+                  "args": [
+                    "Subtotal £1.80"
+                  ],
+                  "role": "check"
+                }
+              }
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "text": "I am on the home page",
+                "keyword": "Given",
+                "line": 6,
+                "action": {
+                  "type": "goto",
+                  "args": [
+                    "home"
+                  ]
+                },
+                "manual": false,
+                "describe": "Open /",
+                "expect": []
+              },
+              {
+                "n": 2,
+                "text": "I click \"Add Oat milk\"",
+                "keyword": "When",
+                "line": 9,
+                "action": {
+                  "type": "click",
+                  "args": [
+                    "Add Oat milk"
+                  ]
+                },
+                "manual": false,
+                "describe": "Click \"Add Oat milk\"",
+                "expect": []
+              },
+              {
+                "n": 3,
+                "text": "I click \"Basket\"",
+                "keyword": "And",
+                "line": 10,
+                "action": {
+                  "type": "click",
+                  "args": [
+                    "Basket"
+                  ]
+                },
+                "manual": false,
+                "describe": "Click \"Basket\"",
+                "expect": [
+                  {
+                    "text": "I should see \"1 × Oat milk\"",
+                    "line": 11,
+                    "check": {
+                      "type": "see",
+                      "args": [
+                        "1 × Oat milk"
+                      ]
+                    },
+                    "manual": false,
+                    "describe": "\"1 × Oat milk\" is shown"
+                  },
+                  {
+                    "text": "I should see \"Subtotal £1.80\"",
+                    "line": 12,
+                    "check": {
+                      "type": "see",
+                      "args": [
+                        "Subtotal £1.80"
+                      ]
+                    },
+                    "manual": false,
+                    "describe": "\"Subtotal £1.80\" is shown"
+                  }
+                ]
+              }
+            ],
+            "automatable": true
+          },
+          {
+            "id": "S2",
+            "name": "Promo codes are not case-sensitive (WELCOME10)",
+            "feature": "Basket and checkout",
+            "file": "examples/checkout.feature",
+            "line": 14,
+            "tags": [
+              "@shop"
+            ],
+            "outline": "row 1",
+            "raw": [
+              {
+                "text": "I am on the home page",
+                "kind": "given",
+                "keyword": "Given",
+                "line": 6,
+                "match": {
+                  "type": "goto",
+                  "args": [
+                    "home"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I click \"Add Sourdough loaf\"",
+                "kind": "when",
+                "keyword": "When",
+                "line": 15,
+                "match": {
+                  "type": "click",
+                  "args": [
+                    "Add Sourdough loaf"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I click \"Basket\"",
+                "kind": "when",
+                "keyword": "And",
+                "line": 16,
+                "match": {
+                  "type": "click",
+                  "args": [
+                    "Basket"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I fill in \"Promo code\" with \"WELCOME10\"",
+                "kind": "when",
+                "keyword": "And",
+                "line": 17,
+                "match": {
+                  "type": "fill",
+                  "args": [
+                    "Promo code",
+                    "WELCOME10"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I click \"Apply\"",
+                "kind": "when",
+                "keyword": "And",
+                "line": 18,
+                "match": {
+                  "type": "click",
+                  "args": [
+                    "Apply"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I should see \"Promo WELCOME10 applied\"",
+                "kind": "then",
+                "keyword": "Then",
+                "line": 19,
+                "match": {
+                  "type": "see",
+                  "args": [
+                    "Promo WELCOME10 applied"
+                  ],
+                  "role": "check"
+                }
+              }
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "text": "I am on the home page",
+                "keyword": "Given",
+                "line": 6,
+                "action": {
+                  "type": "goto",
+                  "args": [
+                    "home"
+                  ]
+                },
+                "manual": false,
+                "describe": "Open /",
+                "expect": []
+              },
+              {
+                "n": 2,
+                "text": "I click \"Add Sourdough loaf\"",
+                "keyword": "When",
+                "line": 15,
+                "action": {
+                  "type": "click",
+                  "args": [
+                    "Add Sourdough loaf"
+                  ]
+                },
+                "manual": false,
+                "describe": "Click \"Add Sourdough loaf\"",
+                "expect": []
+              },
+              {
+                "n": 3,
+                "text": "I click \"Basket\"",
+                "keyword": "And",
+                "line": 16,
+                "action": {
+                  "type": "click",
+                  "args": [
+                    "Basket"
+                  ]
+                },
+                "manual": false,
+                "describe": "Click \"Basket\"",
+                "expect": []
+              },
+              {
+                "n": 4,
+                "text": "I fill in \"Promo code\" with \"WELCOME10\"",
+                "keyword": "And",
+                "line": 17,
+                "action": {
+                  "type": "fill",
+                  "args": [
+                    "Promo code",
+                    "WELCOME10"
+                  ]
+                },
+                "manual": false,
+                "describe": "Type \"WELCOME10\" into the \"Promo code\" field",
+                "expect": []
+              },
+              {
+                "n": 5,
+                "text": "I click \"Apply\"",
+                "keyword": "And",
+                "line": 18,
+                "action": {
+                  "type": "click",
+                  "args": [
+                    "Apply"
+                  ]
+                },
+                "manual": false,
+                "describe": "Click \"Apply\"",
+                "expect": [
+                  {
+                    "text": "I should see \"Promo WELCOME10 applied\"",
+                    "line": 19,
+                    "check": {
+                      "type": "see",
+                      "args": [
+                        "Promo WELCOME10 applied"
+                      ]
+                    },
+                    "manual": false,
+                    "describe": "\"Promo WELCOME10 applied\" is shown"
+                  }
+                ]
+              }
+            ],
+            "automatable": true
+          },
+          {
+            "id": "S3",
+            "name": "Promo codes are not case-sensitive (welcome10)",
+            "feature": "Basket and checkout",
+            "file": "examples/checkout.feature",
+            "line": 14,
+            "tags": [
+              "@shop"
+            ],
+            "outline": "row 2",
+            "raw": [
+              {
+                "text": "I am on the home page",
+                "kind": "given",
+                "keyword": "Given",
+                "line": 6,
+                "match": {
+                  "type": "goto",
+                  "args": [
+                    "home"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I click \"Add Sourdough loaf\"",
+                "kind": "when",
+                "keyword": "When",
+                "line": 15,
+                "match": {
+                  "type": "click",
+                  "args": [
+                    "Add Sourdough loaf"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I click \"Basket\"",
+                "kind": "when",
+                "keyword": "And",
+                "line": 16,
+                "match": {
+                  "type": "click",
+                  "args": [
+                    "Basket"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I fill in \"Promo code\" with \"welcome10\"",
+                "kind": "when",
+                "keyword": "And",
+                "line": 17,
+                "match": {
+                  "type": "fill",
+                  "args": [
+                    "Promo code",
+                    "welcome10"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I click \"Apply\"",
+                "kind": "when",
+                "keyword": "And",
+                "line": 18,
+                "match": {
+                  "type": "click",
+                  "args": [
+                    "Apply"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I should see \"Promo WELCOME10 applied\"",
+                "kind": "then",
+                "keyword": "Then",
+                "line": 19,
+                "match": {
+                  "type": "see",
+                  "args": [
+                    "Promo WELCOME10 applied"
+                  ],
+                  "role": "check"
+                }
+              }
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "text": "I am on the home page",
+                "keyword": "Given",
+                "line": 6,
+                "action": {
+                  "type": "goto",
+                  "args": [
+                    "home"
+                  ]
+                },
+                "manual": false,
+                "describe": "Open /",
+                "expect": []
+              },
+              {
+                "n": 2,
+                "text": "I click \"Add Sourdough loaf\"",
+                "keyword": "When",
+                "line": 15,
+                "action": {
+                  "type": "click",
+                  "args": [
+                    "Add Sourdough loaf"
+                  ]
+                },
+                "manual": false,
+                "describe": "Click \"Add Sourdough loaf\"",
+                "expect": []
+              },
+              {
+                "n": 3,
+                "text": "I click \"Basket\"",
+                "keyword": "And",
+                "line": 16,
+                "action": {
+                  "type": "click",
+                  "args": [
+                    "Basket"
+                  ]
+                },
+                "manual": false,
+                "describe": "Click \"Basket\"",
+                "expect": []
+              },
+              {
+                "n": 4,
+                "text": "I fill in \"Promo code\" with \"welcome10\"",
+                "keyword": "And",
+                "line": 17,
+                "action": {
+                  "type": "fill",
+                  "args": [
+                    "Promo code",
+                    "welcome10"
+                  ]
+                },
+                "manual": false,
+                "describe": "Type \"welcome10\" into the \"Promo code\" field",
+                "expect": []
+              },
+              {
+                "n": 5,
+                "text": "I click \"Apply\"",
+                "keyword": "And",
+                "line": 18,
+                "action": {
+                  "type": "click",
+                  "args": [
+                    "Apply"
+                  ]
+                },
+                "manual": false,
+                "describe": "Click \"Apply\"",
+                "expect": [
+                  {
+                    "text": "I should see \"Promo WELCOME10 applied\"",
+                    "line": 19,
+                    "check": {
+                      "type": "see",
+                      "args": [
+                        "Promo WELCOME10 applied"
+                      ]
+                    },
+                    "manual": false,
+                    "describe": "\"Promo WELCOME10 applied\" is shown"
+                  }
+                ]
+              }
+            ],
+            "automatable": true
+          },
+          {
+            "id": "S4",
+            "name": "Place an order with a delivery slot",
+            "feature": "Basket and checkout",
+            "file": "examples/checkout.feature",
+            "line": 26,
+            "tags": [
+              "@shop"
+            ],
+            "raw": [
+              {
+                "text": "I am on the home page",
+                "kind": "given",
+                "keyword": "Given",
+                "line": 6,
+                "match": {
+                  "type": "goto",
+                  "args": [
+                    "home"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I click \"Add Free-range eggs\"",
+                "kind": "when",
+                "keyword": "When",
+                "line": 27,
+                "match": {
+                  "type": "click",
+                  "args": [
+                    "Add Free-range eggs"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I click \"Basket\"",
+                "kind": "when",
+                "keyword": "And",
+                "line": 28,
+                "match": {
+                  "type": "click",
+                  "args": [
+                    "Basket"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I click \"Checkout\"",
+                "kind": "when",
+                "keyword": "And",
+                "line": 29,
+                "match": {
+                  "type": "click",
+                  "args": [
+                    "Checkout"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I select \"Tomorrow, 8 to 10am\" from \"Delivery slot\"",
+                "kind": "when",
+                "keyword": "And",
+                "line": 30,
+                "match": {
+                  "type": "select",
+                  "args": [
+                    "Delivery slot",
+                    "Tomorrow, 8 to 10am"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I click \"Place order\"",
+                "kind": "when",
+                "keyword": "And",
+                "line": 31,
+                "match": {
+                  "type": "click",
+                  "args": [
+                    "Place order"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I should see \"Order confirmed\"",
+                "kind": "then",
+                "keyword": "Then",
+                "line": 32,
+                "match": {
+                  "type": "see",
+                  "args": [
+                    "Order confirmed"
+                  ],
+                  "role": "check"
+                }
+              },
+              {
+                "text": "the URL should contain \"/confirmation\"",
+                "kind": "then",
+                "keyword": "And",
+                "line": 33,
+                "match": {
+                  "type": "url",
+                  "args": [
+                    "/confirmation"
+                  ],
+                  "role": "check"
+                }
+              },
+              {
+                "text": "the receipt email arrives within 5 minutes",
+                "kind": "then",
+                "keyword": "And",
+                "line": 34,
+                "match": null
+              }
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "text": "I am on the home page",
+                "keyword": "Given",
+                "line": 6,
+                "action": {
+                  "type": "goto",
+                  "args": [
+                    "home"
+                  ]
+                },
+                "manual": false,
+                "describe": "Open /",
+                "expect": []
+              },
+              {
+                "n": 2,
+                "text": "I click \"Add Free-range eggs\"",
+                "keyword": "When",
+                "line": 27,
+                "action": {
+                  "type": "click",
+                  "args": [
+                    "Add Free-range eggs"
+                  ]
+                },
+                "manual": false,
+                "describe": "Click \"Add Free-range eggs\"",
+                "expect": []
+              },
+              {
+                "n": 3,
+                "text": "I click \"Basket\"",
+                "keyword": "And",
+                "line": 28,
+                "action": {
+                  "type": "click",
+                  "args": [
+                    "Basket"
+                  ]
+                },
+                "manual": false,
+                "describe": "Click \"Basket\"",
+                "expect": []
+              },
+              {
+                "n": 4,
+                "text": "I click \"Checkout\"",
+                "keyword": "And",
+                "line": 29,
+                "action": {
+                  "type": "click",
+                  "args": [
+                    "Checkout"
+                  ]
+                },
+                "manual": false,
+                "describe": "Click \"Checkout\"",
+                "expect": []
+              },
+              {
+                "n": 5,
+                "text": "I select \"Tomorrow, 8 to 10am\" from \"Delivery slot\"",
+                "keyword": "And",
+                "line": 30,
+                "action": {
+                  "type": "select",
+                  "args": [
+                    "Delivery slot",
+                    "Tomorrow, 8 to 10am"
+                  ]
+                },
+                "manual": false,
+                "describe": "Choose \"Tomorrow, 8 to 10am\" in \"Delivery slot\"",
+                "expect": []
+              },
+              {
+                "n": 6,
+                "text": "I click \"Place order\"",
+                "keyword": "And",
+                "line": 31,
+                "action": {
+                  "type": "click",
+                  "args": [
+                    "Place order"
+                  ]
+                },
+                "manual": false,
+                "describe": "Click \"Place order\"",
+                "expect": [
+                  {
+                    "text": "I should see \"Order confirmed\"",
+                    "line": 32,
+                    "check": {
+                      "type": "see",
+                      "args": [
+                        "Order confirmed"
+                      ]
+                    },
+                    "manual": false,
+                    "describe": "\"Order confirmed\" is shown"
+                  },
+                  {
+                    "text": "the URL should contain \"/confirmation\"",
+                    "line": 33,
+                    "check": {
+                      "type": "url",
+                      "args": [
+                        "/confirmation"
+                      ]
+                    },
+                    "manual": false,
+                    "describe": "The address contains \"/confirmation\""
+                  },
+                  {
+                    "text": "the receipt email arrives within 5 minutes",
+                    "line": 34,
+                    "check": null,
+                    "manual": true,
+                    "describe": "the receipt email arrives within 5 minutes"
+                  }
+                ]
+              }
+            ],
+            "automatable": false
+          }
+        ]
+      },
+      {
+        "name": "Sign in",
+        "file": "examples/account.md",
+        "description": "Story: as a returning customer I want to sign in so that my basket and orders are saved.",
+        "source": "markdown",
+        "scenarios": [
+          {
+            "id": "S5",
+            "name": "Sign in with valid details",
+            "feature": "Sign in",
+            "file": "examples/account.md",
+            "line": 5,
+            "tags": [],
+            "raw": [
+              {
+                "text": "I am on the sign in page",
+                "kind": "given",
+                "keyword": "Given",
+                "line": 6,
+                "match": {
+                  "type": "goto",
+                  "args": [
+                    "sign in"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I fill in \"Email\" with \"ada@larder.example\"",
+                "kind": "when",
+                "keyword": "When",
+                "line": 7,
+                "match": {
+                  "type": "fill",
+                  "args": [
+                    "Email",
+                    "ada@larder.example"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I fill in \"Password\" with \"correct horse\"",
+                "kind": "when",
+                "keyword": "And",
+                "line": 8,
+                "match": {
+                  "type": "fill",
+                  "args": [
+                    "Password",
+                    "correct horse"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I click \"Sign in\"",
+                "kind": "when",
+                "keyword": "And",
+                "line": 9,
+                "match": {
+                  "type": "click",
+                  "args": [
+                    "Sign in"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I should see \"Signed in as ada@larder.example\"",
+                "kind": "then",
+                "keyword": "Then",
+                "line": 10,
+                "match": {
+                  "type": "see",
+                  "args": [
+                    "Signed in as ada@larder.example"
+                  ],
+                  "role": "check"
+                }
+              }
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "text": "I am on the sign in page",
+                "keyword": "Given",
+                "line": 6,
+                "action": {
+                  "type": "goto",
+                  "args": [
+                    "sign in"
+                  ]
+                },
+                "manual": false,
+                "describe": "Open /sign-in",
+                "expect": []
+              },
+              {
+                "n": 2,
+                "text": "I fill in \"Email\" with \"ada@larder.example\"",
+                "keyword": "When",
+                "line": 7,
+                "action": {
+                  "type": "fill",
+                  "args": [
+                    "Email",
+                    "ada@larder.example"
+                  ]
+                },
+                "manual": false,
+                "describe": "Type \"ada@larder.example\" into the \"Email\" field",
+                "expect": []
+              },
+              {
+                "n": 3,
+                "text": "I fill in \"Password\" with \"correct horse\"",
+                "keyword": "And",
+                "line": 8,
+                "action": {
+                  "type": "fill",
+                  "args": [
+                    "Password",
+                    "correct horse"
+                  ]
+                },
+                "manual": false,
+                "describe": "Type \"correct horse\" into the \"Password\" field",
+                "expect": []
+              },
+              {
+                "n": 4,
+                "text": "I click \"Sign in\"",
+                "keyword": "And",
+                "line": 9,
+                "action": {
+                  "type": "click",
+                  "args": [
+                    "Sign in"
+                  ]
+                },
+                "manual": false,
+                "describe": "Click \"Sign in\"",
+                "expect": [
+                  {
+                    "text": "I should see \"Signed in as ada@larder.example\"",
+                    "line": 10,
+                    "check": {
+                      "type": "see",
+                      "args": [
+                        "Signed in as ada@larder.example"
+                      ]
+                    },
+                    "manual": false,
+                    "describe": "\"Signed in as ada@larder.example\" is shown"
+                  }
+                ]
+              }
+            ],
+            "automatable": true
+          },
+          {
+            "id": "S6",
+            "name": "A wrong password shows a clear error",
+            "feature": "Sign in",
+            "file": "examples/account.md",
+            "line": 12,
+            "tags": [],
+            "raw": [
+              {
+                "text": "I am on the sign in page",
+                "kind": "given",
+                "keyword": "Given",
+                "line": 13,
+                "match": {
+                  "type": "goto",
+                  "args": [
+                    "sign in"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I fill in \"Email\" with \"ada@larder.example\"",
+                "kind": "when",
+                "keyword": "When",
+                "line": 13,
+                "match": {
+                  "type": "fill",
+                  "args": [
+                    "Email",
+                    "ada@larder.example"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I fill in \"Password\" with \"hunter2\"",
+                "kind": "when",
+                "keyword": "And",
+                "line": 13,
+                "match": {
+                  "type": "fill",
+                  "args": [
+                    "Password",
+                    "hunter2"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I click \"Sign in\"",
+                "kind": "when",
+                "keyword": "And",
+                "line": 13,
+                "match": {
+                  "type": "click",
+                  "args": [
+                    "Sign in"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "I should see \"Email or password is incorrect\"",
+                "kind": "then",
+                "keyword": "Then",
+                "line": 13,
+                "match": {
+                  "type": "see",
+                  "args": [
+                    "Email or password is incorrect"
+                  ],
+                  "role": "check"
+                }
+              },
+              {
+                "text": "I should not see \"Signed in as\"",
+                "kind": "then",
+                "keyword": "And",
+                "line": 14,
+                "match": {
+                  "type": "notSee",
+                  "args": [
+                    "Signed in as"
+                  ],
+                  "role": "check"
+                }
+              }
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "text": "I am on the sign in page",
+                "keyword": "Given",
+                "line": 13,
+                "action": {
+                  "type": "goto",
+                  "args": [
+                    "sign in"
+                  ]
+                },
+                "manual": false,
+                "describe": "Open /sign-in",
+                "expect": []
+              },
+              {
+                "n": 2,
+                "text": "I fill in \"Email\" with \"ada@larder.example\"",
+                "keyword": "When",
+                "line": 13,
+                "action": {
+                  "type": "fill",
+                  "args": [
+                    "Email",
+                    "ada@larder.example"
+                  ]
+                },
+                "manual": false,
+                "describe": "Type \"ada@larder.example\" into the \"Email\" field",
+                "expect": []
+              },
+              {
+                "n": 3,
+                "text": "I fill in \"Password\" with \"hunter2\"",
+                "keyword": "And",
+                "line": 13,
+                "action": {
+                  "type": "fill",
+                  "args": [
+                    "Password",
+                    "hunter2"
+                  ]
+                },
+                "manual": false,
+                "describe": "Type \"hunter2\" into the \"Password\" field",
+                "expect": []
+              },
+              {
+                "n": 4,
+                "text": "I click \"Sign in\"",
+                "keyword": "And",
+                "line": 13,
+                "action": {
+                  "type": "click",
+                  "args": [
+                    "Sign in"
+                  ]
+                },
+                "manual": false,
+                "describe": "Click \"Sign in\"",
+                "expect": [
+                  {
+                    "text": "I should see \"Email or password is incorrect\"",
+                    "line": 13,
+                    "check": {
+                      "type": "see",
+                      "args": [
+                        "Email or password is incorrect"
+                      ]
+                    },
+                    "manual": false,
+                    "describe": "\"Email or password is incorrect\" is shown"
+                  },
+                  {
+                    "text": "I should not see \"Signed in as\"",
+                    "line": 14,
+                    "check": {
+                      "type": "notSee",
+                      "args": [
+                        "Signed in as"
+                      ]
+                    },
+                    "manual": false,
+                    "describe": "\"Signed in as\" is not shown"
+                  }
+                ]
+              }
+            ],
+            "automatable": true
+          },
+          {
+            "id": "S7",
+            "name": "The sign-in form is pleasant to use",
+            "feature": "Sign in",
+            "file": "examples/account.md",
+            "line": 16,
+            "tags": [],
+            "raw": [
+              {
+                "text": "I am on the sign in page",
+                "kind": "given",
+                "keyword": "Given",
+                "line": 17,
+                "match": {
+                  "type": "goto",
+                  "args": [
+                    "sign in"
+                  ],
+                  "role": "action"
+                }
+              },
+              {
+                "text": "The form is intuitive and loads quickly on a phone",
+                "kind": "then",
+                "keyword": "And",
+                "line": 18,
+                "match": null
+              }
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "text": "I am on the sign in page",
+                "keyword": "Given",
+                "line": 17,
+                "action": {
+                  "type": "goto",
+                  "args": [
+                    "sign in"
+                  ]
+                },
+                "manual": false,
+                "describe": "Open /sign-in",
+                "expect": [
+                  {
+                    "text": "The form is intuitive and loads quickly on a phone",
+                    "line": 18,
+                    "check": null,
+                    "manual": true,
+                    "describe": "The form is intuitive and loads quickly on a phone"
+                  }
+                ]
+              }
+            ],
+            "automatable": false
+          }
+        ]
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S1",
+        "name": "Add an item to the basket",
+        "feature": "Basket and checkout",
+        "file": "examples/checkout.feature",
+        "line": 8,
+        "tags": [
+          "@shop"
+        ],
+        "raw": [
+          {
+            "text": "I am on the home page",
+            "kind": "given",
+            "keyword": "Given",
+            "line": 6,
+            "match": {
+              "type": "goto",
+              "args": [
+                "home"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I click \"Add Oat milk\"",
+            "kind": "when",
+            "keyword": "When",
+            "line": 9,
+            "match": {
+              "type": "click",
+              "args": [
+                "Add Oat milk"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I click \"Basket\"",
+            "kind": "when",
+            "keyword": "And",
+            "line": 10,
+            "match": {
+              "type": "click",
+              "args": [
+                "Basket"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I should see \"1 × Oat milk\"",
+            "kind": "then",
+            "keyword": "Then",
+            "line": 11,
+            "match": {
+              "type": "see",
+              "args": [
+                "1 × Oat milk"
+              ],
+              "role": "check"
+            }
+          },
+          {
+            "text": "I should see \"Subtotal £1.80\"",
+            "kind": "then",
+            "keyword": "And",
+            "line": 12,
+            "match": {
+              "type": "see",
+              "args": [
+                "Subtotal £1.80"
+              ],
+              "role": "check"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "n": 1,
+            "text": "I am on the home page",
+            "keyword": "Given",
+            "line": 6,
+            "action": {
+              "type": "goto",
+              "args": [
+                "home"
+              ]
+            },
+            "manual": false,
+            "describe": "Open /",
+            "expect": []
+          },
+          {
+            "n": 2,
+            "text": "I click \"Add Oat milk\"",
+            "keyword": "When",
+            "line": 9,
+            "action": {
+              "type": "click",
+              "args": [
+                "Add Oat milk"
+              ]
+            },
+            "manual": false,
+            "describe": "Click \"Add Oat milk\"",
+            "expect": []
+          },
+          {
+            "n": 3,
+            "text": "I click \"Basket\"",
+            "keyword": "And",
+            "line": 10,
+            "action": {
+              "type": "click",
+              "args": [
+                "Basket"
+              ]
+            },
+            "manual": false,
+            "describe": "Click \"Basket\"",
+            "expect": [
+              {
+                "text": "I should see \"1 × Oat milk\"",
+                "line": 11,
+                "check": {
+                  "type": "see",
+                  "args": [
+                    "1 × Oat milk"
+                  ]
+                },
+                "manual": false,
+                "describe": "\"1 × Oat milk\" is shown"
+              },
+              {
+                "text": "I should see \"Subtotal £1.80\"",
+                "line": 12,
+                "check": {
+                  "type": "see",
+                  "args": [
+                    "Subtotal £1.80"
+                  ]
+                },
+                "manual": false,
+                "describe": "\"Subtotal £1.80\" is shown"
+              }
+            ]
+          }
+        ],
+        "automatable": true
+      },
+      {
+        "id": "S2",
+        "name": "Promo codes are not case-sensitive (WELCOME10)",
+        "feature": "Basket and checkout",
+        "file": "examples/checkout.feature",
+        "line": 14,
+        "tags": [
+          "@shop"
+        ],
+        "outline": "row 1",
+        "raw": [
+          {
+            "text": "I am on the home page",
+            "kind": "given",
+            "keyword": "Given",
+            "line": 6,
+            "match": {
+              "type": "goto",
+              "args": [
+                "home"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I click \"Add Sourdough loaf\"",
+            "kind": "when",
+            "keyword": "When",
+            "line": 15,
+            "match": {
+              "type": "click",
+              "args": [
+                "Add Sourdough loaf"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I click \"Basket\"",
+            "kind": "when",
+            "keyword": "And",
+            "line": 16,
+            "match": {
+              "type": "click",
+              "args": [
+                "Basket"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I fill in \"Promo code\" with \"WELCOME10\"",
+            "kind": "when",
+            "keyword": "And",
+            "line": 17,
+            "match": {
+              "type": "fill",
+              "args": [
+                "Promo code",
+                "WELCOME10"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I click \"Apply\"",
+            "kind": "when",
+            "keyword": "And",
+            "line": 18,
+            "match": {
+              "type": "click",
+              "args": [
+                "Apply"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I should see \"Promo WELCOME10 applied\"",
+            "kind": "then",
+            "keyword": "Then",
+            "line": 19,
+            "match": {
+              "type": "see",
+              "args": [
+                "Promo WELCOME10 applied"
+              ],
+              "role": "check"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "n": 1,
+            "text": "I am on the home page",
+            "keyword": "Given",
+            "line": 6,
+            "action": {
+              "type": "goto",
+              "args": [
+                "home"
+              ]
+            },
+            "manual": false,
+            "describe": "Open /",
+            "expect": []
+          },
+          {
+            "n": 2,
+            "text": "I click \"Add Sourdough loaf\"",
+            "keyword": "When",
+            "line": 15,
+            "action": {
+              "type": "click",
+              "args": [
+                "Add Sourdough loaf"
+              ]
+            },
+            "manual": false,
+            "describe": "Click \"Add Sourdough loaf\"",
+            "expect": []
+          },
+          {
+            "n": 3,
+            "text": "I click \"Basket\"",
+            "keyword": "And",
+            "line": 16,
+            "action": {
+              "type": "click",
+              "args": [
+                "Basket"
+              ]
+            },
+            "manual": false,
+            "describe": "Click \"Basket\"",
+            "expect": []
+          },
+          {
+            "n": 4,
+            "text": "I fill in \"Promo code\" with \"WELCOME10\"",
+            "keyword": "And",
+            "line": 17,
+            "action": {
+              "type": "fill",
+              "args": [
+                "Promo code",
+                "WELCOME10"
+              ]
+            },
+            "manual": false,
+            "describe": "Type \"WELCOME10\" into the \"Promo code\" field",
+            "expect": []
+          },
+          {
+            "n": 5,
+            "text": "I click \"Apply\"",
+            "keyword": "And",
+            "line": 18,
+            "action": {
+              "type": "click",
+              "args": [
+                "Apply"
+              ]
+            },
+            "manual": false,
+            "describe": "Click \"Apply\"",
+            "expect": [
+              {
+                "text": "I should see \"Promo WELCOME10 applied\"",
+                "line": 19,
+                "check": {
+                  "type": "see",
+                  "args": [
+                    "Promo WELCOME10 applied"
+                  ]
+                },
+                "manual": false,
+                "describe": "\"Promo WELCOME10 applied\" is shown"
+              }
+            ]
+          }
+        ],
+        "automatable": true
+      },
+      {
+        "id": "S3",
+        "name": "Promo codes are not case-sensitive (welcome10)",
+        "feature": "Basket and checkout",
+        "file": "examples/checkout.feature",
+        "line": 14,
+        "tags": [
+          "@shop"
+        ],
+        "outline": "row 2",
+        "raw": [
+          {
+            "text": "I am on the home page",
+            "kind": "given",
+            "keyword": "Given",
+            "line": 6,
+            "match": {
+              "type": "goto",
+              "args": [
+                "home"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I click \"Add Sourdough loaf\"",
+            "kind": "when",
+            "keyword": "When",
+            "line": 15,
+            "match": {
+              "type": "click",
+              "args": [
+                "Add Sourdough loaf"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I click \"Basket\"",
+            "kind": "when",
+            "keyword": "And",
+            "line": 16,
+            "match": {
+              "type": "click",
+              "args": [
+                "Basket"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I fill in \"Promo code\" with \"welcome10\"",
+            "kind": "when",
+            "keyword": "And",
+            "line": 17,
+            "match": {
+              "type": "fill",
+              "args": [
+                "Promo code",
+                "welcome10"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I click \"Apply\"",
+            "kind": "when",
+            "keyword": "And",
+            "line": 18,
+            "match": {
+              "type": "click",
+              "args": [
+                "Apply"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I should see \"Promo WELCOME10 applied\"",
+            "kind": "then",
+            "keyword": "Then",
+            "line": 19,
+            "match": {
+              "type": "see",
+              "args": [
+                "Promo WELCOME10 applied"
+              ],
+              "role": "check"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "n": 1,
+            "text": "I am on the home page",
+            "keyword": "Given",
+            "line": 6,
+            "action": {
+              "type": "goto",
+              "args": [
+                "home"
+              ]
+            },
+            "manual": false,
+            "describe": "Open /",
+            "expect": []
+          },
+          {
+            "n": 2,
+            "text": "I click \"Add Sourdough loaf\"",
+            "keyword": "When",
+            "line": 15,
+            "action": {
+              "type": "click",
+              "args": [
+                "Add Sourdough loaf"
+              ]
+            },
+            "manual": false,
+            "describe": "Click \"Add Sourdough loaf\"",
+            "expect": []
+          },
+          {
+            "n": 3,
+            "text": "I click \"Basket\"",
+            "keyword": "And",
+            "line": 16,
+            "action": {
+              "type": "click",
+              "args": [
+                "Basket"
+              ]
+            },
+            "manual": false,
+            "describe": "Click \"Basket\"",
+            "expect": []
+          },
+          {
+            "n": 4,
+            "text": "I fill in \"Promo code\" with \"welcome10\"",
+            "keyword": "And",
+            "line": 17,
+            "action": {
+              "type": "fill",
+              "args": [
+                "Promo code",
+                "welcome10"
+              ]
+            },
+            "manual": false,
+            "describe": "Type \"welcome10\" into the \"Promo code\" field",
+            "expect": []
+          },
+          {
+            "n": 5,
+            "text": "I click \"Apply\"",
+            "keyword": "And",
+            "line": 18,
+            "action": {
+              "type": "click",
+              "args": [
+                "Apply"
+              ]
+            },
+            "manual": false,
+            "describe": "Click \"Apply\"",
+            "expect": [
+              {
+                "text": "I should see \"Promo WELCOME10 applied\"",
+                "line": 19,
+                "check": {
+                  "type": "see",
+                  "args": [
+                    "Promo WELCOME10 applied"
+                  ]
+                },
+                "manual": false,
+                "describe": "\"Promo WELCOME10 applied\" is shown"
+              }
+            ]
+          }
+        ],
+        "automatable": true
+      },
+      {
+        "id": "S4",
+        "name": "Place an order with a delivery slot",
+        "feature": "Basket and checkout",
+        "file": "examples/checkout.feature",
+        "line": 26,
+        "tags": [
+          "@shop"
+        ],
+        "raw": [
+          {
+            "text": "I am on the home page",
+            "kind": "given",
+            "keyword": "Given",
+            "line": 6,
+            "match": {
+              "type": "goto",
+              "args": [
+                "home"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I click \"Add Free-range eggs\"",
+            "kind": "when",
+            "keyword": "When",
+            "line": 27,
+            "match": {
+              "type": "click",
+              "args": [
+                "Add Free-range eggs"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I click \"Basket\"",
+            "kind": "when",
+            "keyword": "And",
+            "line": 28,
+            "match": {
+              "type": "click",
+              "args": [
+                "Basket"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I click \"Checkout\"",
+            "kind": "when",
+            "keyword": "And",
+            "line": 29,
+            "match": {
+              "type": "click",
+              "args": [
+                "Checkout"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I select \"Tomorrow, 8 to 10am\" from \"Delivery slot\"",
+            "kind": "when",
+            "keyword": "And",
+            "line": 30,
+            "match": {
+              "type": "select",
+              "args": [
+                "Delivery slot",
+                "Tomorrow, 8 to 10am"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I click \"Place order\"",
+            "kind": "when",
+            "keyword": "And",
+            "line": 31,
+            "match": {
+              "type": "click",
+              "args": [
+                "Place order"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I should see \"Order confirmed\"",
+            "kind": "then",
+            "keyword": "Then",
+            "line": 32,
+            "match": {
+              "type": "see",
+              "args": [
+                "Order confirmed"
+              ],
+              "role": "check"
+            }
+          },
+          {
+            "text": "the URL should contain \"/confirmation\"",
+            "kind": "then",
+            "keyword": "And",
+            "line": 33,
+            "match": {
+              "type": "url",
+              "args": [
+                "/confirmation"
+              ],
+              "role": "check"
+            }
+          },
+          {
+            "text": "the receipt email arrives within 5 minutes",
+            "kind": "then",
+            "keyword": "And",
+            "line": 34,
+            "match": null
+          }
+        ],
+        "steps": [
+          {
+            "n": 1,
+            "text": "I am on the home page",
+            "keyword": "Given",
+            "line": 6,
+            "action": {
+              "type": "goto",
+              "args": [
+                "home"
+              ]
+            },
+            "manual": false,
+            "describe": "Open /",
+            "expect": []
+          },
+          {
+            "n": 2,
+            "text": "I click \"Add Free-range eggs\"",
+            "keyword": "When",
+            "line": 27,
+            "action": {
+              "type": "click",
+              "args": [
+                "Add Free-range eggs"
+              ]
+            },
+            "manual": false,
+            "describe": "Click \"Add Free-range eggs\"",
+            "expect": []
+          },
+          {
+            "n": 3,
+            "text": "I click \"Basket\"",
+            "keyword": "And",
+            "line": 28,
+            "action": {
+              "type": "click",
+              "args": [
+                "Basket"
+              ]
+            },
+            "manual": false,
+            "describe": "Click \"Basket\"",
+            "expect": []
+          },
+          {
+            "n": 4,
+            "text": "I click \"Checkout\"",
+            "keyword": "And",
+            "line": 29,
+            "action": {
+              "type": "click",
+              "args": [
+                "Checkout"
+              ]
+            },
+            "manual": false,
+            "describe": "Click \"Checkout\"",
+            "expect": []
+          },
+          {
+            "n": 5,
+            "text": "I select \"Tomorrow, 8 to 10am\" from \"Delivery slot\"",
+            "keyword": "And",
+            "line": 30,
+            "action": {
+              "type": "select",
+              "args": [
+                "Delivery slot",
+                "Tomorrow, 8 to 10am"
+              ]
+            },
+            "manual": false,
+            "describe": "Choose \"Tomorrow, 8 to 10am\" in \"Delivery slot\"",
+            "expect": []
+          },
+          {
+            "n": 6,
+            "text": "I click \"Place order\"",
+            "keyword": "And",
+            "line": 31,
+            "action": {
+              "type": "click",
+              "args": [
+                "Place order"
+              ]
+            },
+            "manual": false,
+            "describe": "Click \"Place order\"",
+            "expect": [
+              {
+                "text": "I should see \"Order confirmed\"",
+                "line": 32,
+                "check": {
+                  "type": "see",
+                  "args": [
+                    "Order confirmed"
+                  ]
+                },
+                "manual": false,
+                "describe": "\"Order confirmed\" is shown"
+              },
+              {
+                "text": "the URL should contain \"/confirmation\"",
+                "line": 33,
+                "check": {
+                  "type": "url",
+                  "args": [
+                    "/confirmation"
+                  ]
+                },
+                "manual": false,
+                "describe": "The address contains \"/confirmation\""
+              },
+              {
+                "text": "the receipt email arrives within 5 minutes",
+                "line": 34,
+                "check": null,
+                "manual": true,
+                "describe": "the receipt email arrives within 5 minutes"
+              }
+            ]
+          }
+        ],
+        "automatable": false
+      },
+      {
+        "id": "S5",
+        "name": "Sign in with valid details",
+        "feature": "Sign in",
+        "file": "examples/account.md",
+        "line": 5,
+        "tags": [],
+        "raw": [
+          {
+            "text": "I am on the sign in page",
+            "kind": "given",
+            "keyword": "Given",
+            "line": 6,
+            "match": {
+              "type": "goto",
+              "args": [
+                "sign in"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I fill in \"Email\" with \"ada@larder.example\"",
+            "kind": "when",
+            "keyword": "When",
+            "line": 7,
+            "match": {
+              "type": "fill",
+              "args": [
+                "Email",
+                "ada@larder.example"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I fill in \"Password\" with \"correct horse\"",
+            "kind": "when",
+            "keyword": "And",
+            "line": 8,
+            "match": {
+              "type": "fill",
+              "args": [
+                "Password",
+                "correct horse"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I click \"Sign in\"",
+            "kind": "when",
+            "keyword": "And",
+            "line": 9,
+            "match": {
+              "type": "click",
+              "args": [
+                "Sign in"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I should see \"Signed in as ada@larder.example\"",
+            "kind": "then",
+            "keyword": "Then",
+            "line": 10,
+            "match": {
+              "type": "see",
+              "args": [
+                "Signed in as ada@larder.example"
+              ],
+              "role": "check"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "n": 1,
+            "text": "I am on the sign in page",
+            "keyword": "Given",
+            "line": 6,
+            "action": {
+              "type": "goto",
+              "args": [
+                "sign in"
+              ]
+            },
+            "manual": false,
+            "describe": "Open /sign-in",
+            "expect": []
+          },
+          {
+            "n": 2,
+            "text": "I fill in \"Email\" with \"ada@larder.example\"",
+            "keyword": "When",
+            "line": 7,
+            "action": {
+              "type": "fill",
+              "args": [
+                "Email",
+                "ada@larder.example"
+              ]
+            },
+            "manual": false,
+            "describe": "Type \"ada@larder.example\" into the \"Email\" field",
+            "expect": []
+          },
+          {
+            "n": 3,
+            "text": "I fill in \"Password\" with \"correct horse\"",
+            "keyword": "And",
+            "line": 8,
+            "action": {
+              "type": "fill",
+              "args": [
+                "Password",
+                "correct horse"
+              ]
+            },
+            "manual": false,
+            "describe": "Type \"correct horse\" into the \"Password\" field",
+            "expect": []
+          },
+          {
+            "n": 4,
+            "text": "I click \"Sign in\"",
+            "keyword": "And",
+            "line": 9,
+            "action": {
+              "type": "click",
+              "args": [
+                "Sign in"
+              ]
+            },
+            "manual": false,
+            "describe": "Click \"Sign in\"",
+            "expect": [
+              {
+                "text": "I should see \"Signed in as ada@larder.example\"",
+                "line": 10,
+                "check": {
+                  "type": "see",
+                  "args": [
+                    "Signed in as ada@larder.example"
+                  ]
+                },
+                "manual": false,
+                "describe": "\"Signed in as ada@larder.example\" is shown"
+              }
+            ]
+          }
+        ],
+        "automatable": true
+      },
+      {
+        "id": "S6",
+        "name": "A wrong password shows a clear error",
+        "feature": "Sign in",
+        "file": "examples/account.md",
+        "line": 12,
+        "tags": [],
+        "raw": [
+          {
+            "text": "I am on the sign in page",
+            "kind": "given",
+            "keyword": "Given",
+            "line": 13,
+            "match": {
+              "type": "goto",
+              "args": [
+                "sign in"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I fill in \"Email\" with \"ada@larder.example\"",
+            "kind": "when",
+            "keyword": "When",
+            "line": 13,
+            "match": {
+              "type": "fill",
+              "args": [
+                "Email",
+                "ada@larder.example"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I fill in \"Password\" with \"hunter2\"",
+            "kind": "when",
+            "keyword": "And",
+            "line": 13,
+            "match": {
+              "type": "fill",
+              "args": [
+                "Password",
+                "hunter2"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I click \"Sign in\"",
+            "kind": "when",
+            "keyword": "And",
+            "line": 13,
+            "match": {
+              "type": "click",
+              "args": [
+                "Sign in"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "I should see \"Email or password is incorrect\"",
+            "kind": "then",
+            "keyword": "Then",
+            "line": 13,
+            "match": {
+              "type": "see",
+              "args": [
+                "Email or password is incorrect"
+              ],
+              "role": "check"
+            }
+          },
+          {
+            "text": "I should not see \"Signed in as\"",
+            "kind": "then",
+            "keyword": "And",
+            "line": 14,
+            "match": {
+              "type": "notSee",
+              "args": [
+                "Signed in as"
+              ],
+              "role": "check"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "n": 1,
+            "text": "I am on the sign in page",
+            "keyword": "Given",
+            "line": 13,
+            "action": {
+              "type": "goto",
+              "args": [
+                "sign in"
+              ]
+            },
+            "manual": false,
+            "describe": "Open /sign-in",
+            "expect": []
+          },
+          {
+            "n": 2,
+            "text": "I fill in \"Email\" with \"ada@larder.example\"",
+            "keyword": "When",
+            "line": 13,
+            "action": {
+              "type": "fill",
+              "args": [
+                "Email",
+                "ada@larder.example"
+              ]
+            },
+            "manual": false,
+            "describe": "Type \"ada@larder.example\" into the \"Email\" field",
+            "expect": []
+          },
+          {
+            "n": 3,
+            "text": "I fill in \"Password\" with \"hunter2\"",
+            "keyword": "And",
+            "line": 13,
+            "action": {
+              "type": "fill",
+              "args": [
+                "Password",
+                "hunter2"
+              ]
+            },
+            "manual": false,
+            "describe": "Type \"hunter2\" into the \"Password\" field",
+            "expect": []
+          },
+          {
+            "n": 4,
+            "text": "I click \"Sign in\"",
+            "keyword": "And",
+            "line": 13,
+            "action": {
+              "type": "click",
+              "args": [
+                "Sign in"
+              ]
+            },
+            "manual": false,
+            "describe": "Click \"Sign in\"",
+            "expect": [
+              {
+                "text": "I should see \"Email or password is incorrect\"",
+                "line": 13,
+                "check": {
+                  "type": "see",
+                  "args": [
+                    "Email or password is incorrect"
+                  ]
+                },
+                "manual": false,
+                "describe": "\"Email or password is incorrect\" is shown"
+              },
+              {
+                "text": "I should not see \"Signed in as\"",
+                "line": 14,
+                "check": {
+                  "type": "notSee",
+                  "args": [
+                    "Signed in as"
+                  ]
+                },
+                "manual": false,
+                "describe": "\"Signed in as\" is not shown"
+              }
+            ]
+          }
+        ],
+        "automatable": true
+      },
+      {
+        "id": "S7",
+        "name": "The sign-in form is pleasant to use",
+        "feature": "Sign in",
+        "file": "examples/account.md",
+        "line": 16,
+        "tags": [],
+        "raw": [
+          {
+            "text": "I am on the sign in page",
+            "kind": "given",
+            "keyword": "Given",
+            "line": 17,
+            "match": {
+              "type": "goto",
+              "args": [
+                "sign in"
+              ],
+              "role": "action"
+            }
+          },
+          {
+            "text": "The form is intuitive and loads quickly on a phone",
+            "kind": "then",
+            "keyword": "And",
+            "line": 18,
+            "match": null
+          }
+        ],
+        "steps": [
+          {
+            "n": 1,
+            "text": "I am on the sign in page",
+            "keyword": "Given",
+            "line": 17,
+            "action": {
+              "type": "goto",
+              "args": [
+                "sign in"
+              ]
+            },
+            "manual": false,
+            "describe": "Open /sign-in",
+            "expect": [
+              {
+                "text": "The form is intuitive and loads quickly on a phone",
+                "line": 18,
+                "check": null,
+                "manual": true,
+                "describe": "The form is intuitive and loads quickly on a phone"
+              }
+            ]
+          }
+        ],
+        "automatable": false
+      }
+    ],
+    "findings": [
+      {
+        "ruleId": "no-action",
+        "severity": "warning",
+        "scenarioId": "S7",
+        "file": "examples/account.md",
+        "line": 16,
+        "message": "\"The sign-in form is pleasant to use\" has no When step",
+        "fix": "Add the When step that triggers the behaviour under test."
+      },
+      {
+        "ruleId": "vague-outcome",
+        "severity": "warning",
+        "scenarioId": "S7",
+        "file": "examples/account.md",
+        "line": 18,
+        "message": "\"The form is intuitive and loads quickly on a phone\" uses \"intuitive\"",
+        "fix": "Replace it with an observable fact: a message, a value, a page, a time limit in seconds."
+      },
+      {
+        "ruleId": "manual-step",
+        "severity": "info",
+        "scenarioId": "S4",
+        "file": "examples/checkout.feature",
+        "line": 34,
+        "message": "\"the receipt email arrives within 5 minutes\" is a manual step",
+        "fix": "Rephrase with a known step (uat-runner steps), or keep it as a manual check."
+      },
+      {
+        "ruleId": "manual-step",
+        "severity": "info",
+        "scenarioId": "S7",
+        "file": "examples/account.md",
+        "line": 18,
+        "message": "\"The form is intuitive and loads quickly on a phone\" is a manual step",
+        "fix": "Rephrase with a known step (uat-runner steps), or keep it as a manual check."
+      }
+    ],
+    "pages": {},
+    "totals": {
+      "features": 2,
+      "scenarios": 7,
+      "steps": 28,
+      "checks": 11,
+      "manual": 2,
+      "automatable": 37,
+      "readiness": 95
+    }
+  },
+  "run": null,
+  "sources": [
+    "examples/checkout.feature",
+    "examples/account.md"
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "Add an item to the basket",
+      "feature": "Basket and checkout",
+      "file": "examples/checkout.feature",
+      "line": 8,
+      "tags": [
+        "@shop"
+      ],
+      "raw": [
+        {
+          "text": "I am on the home page",
+          "kind": "given",
+          "keyword": "Given",
+          "line": 6,
+          "match": {
+            "type": "goto",
+            "args": [
+              "home"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I click \"Add Oat milk\"",
+          "kind": "when",
+          "keyword": "When",
+          "line": 9,
+          "match": {
+            "type": "click",
+            "args": [
+              "Add Oat milk"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I click \"Basket\"",
+          "kind": "when",
+          "keyword": "And",
+          "line": 10,
+          "match": {
+            "type": "click",
+            "args": [
+              "Basket"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I should see \"1 × Oat milk\"",
+          "kind": "then",
+          "keyword": "Then",
+          "line": 11,
+          "match": {
+            "type": "see",
+            "args": [
+              "1 × Oat milk"
+            ],
+            "role": "check"
+          }
+        },
+        {
+          "text": "I should see \"Subtotal £1.80\"",
+          "kind": "then",
+          "keyword": "And",
+          "line": 12,
+          "match": {
+            "type": "see",
+            "args": [
+              "Subtotal £1.80"
+            ],
+            "role": "check"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "text": "I am on the home page",
+          "keyword": "Given",
+          "line": 6,
+          "action": {
+            "type": "goto",
+            "args": [
+              "home"
+            ]
+          },
+          "manual": false,
+          "describe": "Open /",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 2,
+          "text": "I click \"Add Oat milk\"",
+          "keyword": "When",
+          "line": 9,
+          "action": {
+            "type": "click",
+            "args": [
+              "Add Oat milk"
+            ]
+          },
+          "manual": false,
+          "describe": "Click \"Add Oat milk\"",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 3,
+          "text": "I click \"Basket\"",
+          "keyword": "And",
+          "line": 10,
+          "action": {
+            "type": "click",
+            "args": [
+              "Basket"
+            ]
+          },
+          "manual": false,
+          "describe": "Click \"Basket\"",
+          "expect": [
+            {
+              "text": "I should see \"1 × Oat milk\"",
+              "line": 11,
+              "check": {
+                "type": "see",
+                "args": [
+                  "1 × Oat milk"
+                ]
+              },
+              "manual": false,
+              "describe": "\"1 × Oat milk\" is shown",
+              "status": "not-run"
+            },
+            {
+              "text": "I should see \"Subtotal £1.80\"",
+              "line": 12,
+              "check": {
+                "type": "see",
+                "args": [
+                  "Subtotal £1.80"
+                ]
+              },
+              "manual": false,
+              "describe": "\"Subtotal £1.80\" is shown",
+              "status": "not-run"
+            }
+          ],
+          "status": "not-run"
+        }
+      ],
+      "automatable": true,
+      "status": "not-run"
+    },
+    {
+      "id": "S2",
+      "name": "Promo codes are not case-sensitive (WELCOME10)",
+      "feature": "Basket and checkout",
+      "file": "examples/checkout.feature",
+      "line": 14,
+      "tags": [
+        "@shop"
+      ],
+      "outline": "row 1",
+      "raw": [
+        {
+          "text": "I am on the home page",
+          "kind": "given",
+          "keyword": "Given",
+          "line": 6,
+          "match": {
+            "type": "goto",
+            "args": [
+              "home"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I click \"Add Sourdough loaf\"",
+          "kind": "when",
+          "keyword": "When",
+          "line": 15,
+          "match": {
+            "type": "click",
+            "args": [
+              "Add Sourdough loaf"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I click \"Basket\"",
+          "kind": "when",
+          "keyword": "And",
+          "line": 16,
+          "match": {
+            "type": "click",
+            "args": [
+              "Basket"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I fill in \"Promo code\" with \"WELCOME10\"",
+          "kind": "when",
+          "keyword": "And",
+          "line": 17,
+          "match": {
+            "type": "fill",
+            "args": [
+              "Promo code",
+              "WELCOME10"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I click \"Apply\"",
+          "kind": "when",
+          "keyword": "And",
+          "line": 18,
+          "match": {
+            "type": "click",
+            "args": [
+              "Apply"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I should see \"Promo WELCOME10 applied\"",
+          "kind": "then",
+          "keyword": "Then",
+          "line": 19,
+          "match": {
+            "type": "see",
+            "args": [
+              "Promo WELCOME10 applied"
+            ],
+            "role": "check"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "text": "I am on the home page",
+          "keyword": "Given",
+          "line": 6,
+          "action": {
+            "type": "goto",
+            "args": [
+              "home"
+            ]
+          },
+          "manual": false,
+          "describe": "Open /",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 2,
+          "text": "I click \"Add Sourdough loaf\"",
+          "keyword": "When",
+          "line": 15,
+          "action": {
+            "type": "click",
+            "args": [
+              "Add Sourdough loaf"
+            ]
+          },
+          "manual": false,
+          "describe": "Click \"Add Sourdough loaf\"",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 3,
+          "text": "I click \"Basket\"",
+          "keyword": "And",
+          "line": 16,
+          "action": {
+            "type": "click",
+            "args": [
+              "Basket"
+            ]
+          },
+          "manual": false,
+          "describe": "Click \"Basket\"",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 4,
+          "text": "I fill in \"Promo code\" with \"WELCOME10\"",
+          "keyword": "And",
+          "line": 17,
+          "action": {
+            "type": "fill",
+            "args": [
+              "Promo code",
+              "WELCOME10"
+            ]
+          },
+          "manual": false,
+          "describe": "Type \"WELCOME10\" into the \"Promo code\" field",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 5,
+          "text": "I click \"Apply\"",
+          "keyword": "And",
+          "line": 18,
+          "action": {
+            "type": "click",
+            "args": [
+              "Apply"
+            ]
+          },
+          "manual": false,
+          "describe": "Click \"Apply\"",
+          "expect": [
+            {
+              "text": "I should see \"Promo WELCOME10 applied\"",
+              "line": 19,
+              "check": {
+                "type": "see",
+                "args": [
+                  "Promo WELCOME10 applied"
+                ]
+              },
+              "manual": false,
+              "describe": "\"Promo WELCOME10 applied\" is shown",
+              "status": "not-run"
+            }
+          ],
+          "status": "not-run"
+        }
+      ],
+      "automatable": true,
+      "status": "not-run"
+    },
+    {
+      "id": "S3",
+      "name": "Promo codes are not case-sensitive (welcome10)",
+      "feature": "Basket and checkout",
+      "file": "examples/checkout.feature",
+      "line": 14,
+      "tags": [
+        "@shop"
+      ],
+      "outline": "row 2",
+      "raw": [
+        {
+          "text": "I am on the home page",
+          "kind": "given",
+          "keyword": "Given",
+          "line": 6,
+          "match": {
+            "type": "goto",
+            "args": [
+              "home"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I click \"Add Sourdough loaf\"",
+          "kind": "when",
+          "keyword": "When",
+          "line": 15,
+          "match": {
+            "type": "click",
+            "args": [
+              "Add Sourdough loaf"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I click \"Basket\"",
+          "kind": "when",
+          "keyword": "And",
+          "line": 16,
+          "match": {
+            "type": "click",
+            "args": [
+              "Basket"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I fill in \"Promo code\" with \"welcome10\"",
+          "kind": "when",
+          "keyword": "And",
+          "line": 17,
+          "match": {
+            "type": "fill",
+            "args": [
+              "Promo code",
+              "welcome10"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I click \"Apply\"",
+          "kind": "when",
+          "keyword": "And",
+          "line": 18,
+          "match": {
+            "type": "click",
+            "args": [
+              "Apply"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I should see \"Promo WELCOME10 applied\"",
+          "kind": "then",
+          "keyword": "Then",
+          "line": 19,
+          "match": {
+            "type": "see",
+            "args": [
+              "Promo WELCOME10 applied"
+            ],
+            "role": "check"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "text": "I am on the home page",
+          "keyword": "Given",
+          "line": 6,
+          "action": {
+            "type": "goto",
+            "args": [
+              "home"
+            ]
+          },
+          "manual": false,
+          "describe": "Open /",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 2,
+          "text": "I click \"Add Sourdough loaf\"",
+          "keyword": "When",
+          "line": 15,
+          "action": {
+            "type": "click",
+            "args": [
+              "Add Sourdough loaf"
+            ]
+          },
+          "manual": false,
+          "describe": "Click \"Add Sourdough loaf\"",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 3,
+          "text": "I click \"Basket\"",
+          "keyword": "And",
+          "line": 16,
+          "action": {
+            "type": "click",
+            "args": [
+              "Basket"
+            ]
+          },
+          "manual": false,
+          "describe": "Click \"Basket\"",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 4,
+          "text": "I fill in \"Promo code\" with \"welcome10\"",
+          "keyword": "And",
+          "line": 17,
+          "action": {
+            "type": "fill",
+            "args": [
+              "Promo code",
+              "welcome10"
+            ]
+          },
+          "manual": false,
+          "describe": "Type \"welcome10\" into the \"Promo code\" field",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 5,
+          "text": "I click \"Apply\"",
+          "keyword": "And",
+          "line": 18,
+          "action": {
+            "type": "click",
+            "args": [
+              "Apply"
+            ]
+          },
+          "manual": false,
+          "describe": "Click \"Apply\"",
+          "expect": [
+            {
+              "text": "I should see \"Promo WELCOME10 applied\"",
+              "line": 19,
+              "check": {
+                "type": "see",
+                "args": [
+                  "Promo WELCOME10 applied"
+                ]
+              },
+              "manual": false,
+              "describe": "\"Promo WELCOME10 applied\" is shown",
+              "status": "not-run"
+            }
+          ],
+          "status": "not-run"
+        }
+      ],
+      "automatable": true,
+      "status": "not-run"
+    },
+    {
+      "id": "S4",
+      "name": "Place an order with a delivery slot",
+      "feature": "Basket and checkout",
+      "file": "examples/checkout.feature",
+      "line": 26,
+      "tags": [
+        "@shop"
+      ],
+      "raw": [
+        {
+          "text": "I am on the home page",
+          "kind": "given",
+          "keyword": "Given",
+          "line": 6,
+          "match": {
+            "type": "goto",
+            "args": [
+              "home"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I click \"Add Free-range eggs\"",
+          "kind": "when",
+          "keyword": "When",
+          "line": 27,
+          "match": {
+            "type": "click",
+            "args": [
+              "Add Free-range eggs"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I click \"Basket\"",
+          "kind": "when",
+          "keyword": "And",
+          "line": 28,
+          "match": {
+            "type": "click",
+            "args": [
+              "Basket"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I click \"Checkout\"",
+          "kind": "when",
+          "keyword": "And",
+          "line": 29,
+          "match": {
+            "type": "click",
+            "args": [
+              "Checkout"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I select \"Tomorrow, 8 to 10am\" from \"Delivery slot\"",
+          "kind": "when",
+          "keyword": "And",
+          "line": 30,
+          "match": {
+            "type": "select",
+            "args": [
+              "Delivery slot",
+              "Tomorrow, 8 to 10am"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I click \"Place order\"",
+          "kind": "when",
+          "keyword": "And",
+          "line": 31,
+          "match": {
+            "type": "click",
+            "args": [
+              "Place order"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I should see \"Order confirmed\"",
+          "kind": "then",
+          "keyword": "Then",
+          "line": 32,
+          "match": {
+            "type": "see",
+            "args": [
+              "Order confirmed"
+            ],
+            "role": "check"
+          }
+        },
+        {
+          "text": "the URL should contain \"/confirmation\"",
+          "kind": "then",
+          "keyword": "And",
+          "line": 33,
+          "match": {
+            "type": "url",
+            "args": [
+              "/confirmation"
+            ],
+            "role": "check"
+          }
+        },
+        {
+          "text": "the receipt email arrives within 5 minutes",
+          "kind": "then",
+          "keyword": "And",
+          "line": 34,
+          "match": null
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "text": "I am on the home page",
+          "keyword": "Given",
+          "line": 6,
+          "action": {
+            "type": "goto",
+            "args": [
+              "home"
+            ]
+          },
+          "manual": false,
+          "describe": "Open /",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 2,
+          "text": "I click \"Add Free-range eggs\"",
+          "keyword": "When",
+          "line": 27,
+          "action": {
+            "type": "click",
+            "args": [
+              "Add Free-range eggs"
+            ]
+          },
+          "manual": false,
+          "describe": "Click \"Add Free-range eggs\"",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 3,
+          "text": "I click \"Basket\"",
+          "keyword": "And",
+          "line": 28,
+          "action": {
+            "type": "click",
+            "args": [
+              "Basket"
+            ]
+          },
+          "manual": false,
+          "describe": "Click \"Basket\"",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 4,
+          "text": "I click \"Checkout\"",
+          "keyword": "And",
+          "line": 29,
+          "action": {
+            "type": "click",
+            "args": [
+              "Checkout"
+            ]
+          },
+          "manual": false,
+          "describe": "Click \"Checkout\"",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 5,
+          "text": "I select \"Tomorrow, 8 to 10am\" from \"Delivery slot\"",
+          "keyword": "And",
+          "line": 30,
+          "action": {
+            "type": "select",
+            "args": [
+              "Delivery slot",
+              "Tomorrow, 8 to 10am"
+            ]
+          },
+          "manual": false,
+          "describe": "Choose \"Tomorrow, 8 to 10am\" in \"Delivery slot\"",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 6,
+          "text": "I click \"Place order\"",
+          "keyword": "And",
+          "line": 31,
+          "action": {
+            "type": "click",
+            "args": [
+              "Place order"
+            ]
+          },
+          "manual": false,
+          "describe": "Click \"Place order\"",
+          "expect": [
+            {
+              "text": "I should see \"Order confirmed\"",
+              "line": 32,
+              "check": {
+                "type": "see",
+                "args": [
+                  "Order confirmed"
+                ]
+              },
+              "manual": false,
+              "describe": "\"Order confirmed\" is shown",
+              "status": "not-run"
+            },
+            {
+              "text": "the URL should contain \"/confirmation\"",
+              "line": 33,
+              "check": {
+                "type": "url",
+                "args": [
+                  "/confirmation"
+                ]
+              },
+              "manual": false,
+              "describe": "The address contains \"/confirmation\"",
+              "status": "not-run"
+            },
+            {
+              "text": "the receipt email arrives within 5 minutes",
+              "line": 34,
+              "check": null,
+              "manual": true,
+              "describe": "the receipt email arrives within 5 minutes",
+              "status": "not-run"
+            }
+          ],
+          "status": "not-run"
+        }
+      ],
+      "automatable": false,
+      "status": "not-run"
+    },
+    {
+      "id": "S5",
+      "name": "Sign in with valid details",
+      "feature": "Sign in",
+      "file": "examples/account.md",
+      "line": 5,
+      "tags": [],
+      "raw": [
+        {
+          "text": "I am on the sign in page",
+          "kind": "given",
+          "keyword": "Given",
+          "line": 6,
+          "match": {
+            "type": "goto",
+            "args": [
+              "sign in"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I fill in \"Email\" with \"ada@larder.example\"",
+          "kind": "when",
+          "keyword": "When",
+          "line": 7,
+          "match": {
+            "type": "fill",
+            "args": [
+              "Email",
+              "ada@larder.example"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I fill in \"Password\" with \"correct horse\"",
+          "kind": "when",
+          "keyword": "And",
+          "line": 8,
+          "match": {
+            "type": "fill",
+            "args": [
+              "Password",
+              "correct horse"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I click \"Sign in\"",
+          "kind": "when",
+          "keyword": "And",
+          "line": 9,
+          "match": {
+            "type": "click",
+            "args": [
+              "Sign in"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I should see \"Signed in as ada@larder.example\"",
+          "kind": "then",
+          "keyword": "Then",
+          "line": 10,
+          "match": {
+            "type": "see",
+            "args": [
+              "Signed in as ada@larder.example"
+            ],
+            "role": "check"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "text": "I am on the sign in page",
+          "keyword": "Given",
+          "line": 6,
+          "action": {
+            "type": "goto",
+            "args": [
+              "sign in"
+            ]
+          },
+          "manual": false,
+          "describe": "Open /sign-in",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 2,
+          "text": "I fill in \"Email\" with \"ada@larder.example\"",
+          "keyword": "When",
+          "line": 7,
+          "action": {
+            "type": "fill",
+            "args": [
+              "Email",
+              "ada@larder.example"
+            ]
+          },
+          "manual": false,
+          "describe": "Type \"ada@larder.example\" into the \"Email\" field",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 3,
+          "text": "I fill in \"Password\" with \"correct horse\"",
+          "keyword": "And",
+          "line": 8,
+          "action": {
+            "type": "fill",
+            "args": [
+              "Password",
+              "correct horse"
+            ]
+          },
+          "manual": false,
+          "describe": "Type \"correct horse\" into the \"Password\" field",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 4,
+          "text": "I click \"Sign in\"",
+          "keyword": "And",
+          "line": 9,
+          "action": {
+            "type": "click",
+            "args": [
+              "Sign in"
+            ]
+          },
+          "manual": false,
+          "describe": "Click \"Sign in\"",
+          "expect": [
+            {
+              "text": "I should see \"Signed in as ada@larder.example\"",
+              "line": 10,
+              "check": {
+                "type": "see",
+                "args": [
+                  "Signed in as ada@larder.example"
+                ]
+              },
+              "manual": false,
+              "describe": "\"Signed in as ada@larder.example\" is shown",
+              "status": "not-run"
+            }
+          ],
+          "status": "not-run"
+        }
+      ],
+      "automatable": true,
+      "status": "not-run"
+    },
+    {
+      "id": "S6",
+      "name": "A wrong password shows a clear error",
+      "feature": "Sign in",
+      "file": "examples/account.md",
+      "line": 12,
+      "tags": [],
+      "raw": [
+        {
+          "text": "I am on the sign in page",
+          "kind": "given",
+          "keyword": "Given",
+          "line": 13,
+          "match": {
+            "type": "goto",
+            "args": [
+              "sign in"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I fill in \"Email\" with \"ada@larder.example\"",
+          "kind": "when",
+          "keyword": "When",
+          "line": 13,
+          "match": {
+            "type": "fill",
+            "args": [
+              "Email",
+              "ada@larder.example"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I fill in \"Password\" with \"hunter2\"",
+          "kind": "when",
+          "keyword": "And",
+          "line": 13,
+          "match": {
+            "type": "fill",
+            "args": [
+              "Password",
+              "hunter2"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I click \"Sign in\"",
+          "kind": "when",
+          "keyword": "And",
+          "line": 13,
+          "match": {
+            "type": "click",
+            "args": [
+              "Sign in"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "I should see \"Email or password is incorrect\"",
+          "kind": "then",
+          "keyword": "Then",
+          "line": 13,
+          "match": {
+            "type": "see",
+            "args": [
+              "Email or password is incorrect"
+            ],
+            "role": "check"
+          }
+        },
+        {
+          "text": "I should not see \"Signed in as\"",
+          "kind": "then",
+          "keyword": "And",
+          "line": 14,
+          "match": {
+            "type": "notSee",
+            "args": [
+              "Signed in as"
+            ],
+            "role": "check"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "text": "I am on the sign in page",
+          "keyword": "Given",
+          "line": 13,
+          "action": {
+            "type": "goto",
+            "args": [
+              "sign in"
+            ]
+          },
+          "manual": false,
+          "describe": "Open /sign-in",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 2,
+          "text": "I fill in \"Email\" with \"ada@larder.example\"",
+          "keyword": "When",
+          "line": 13,
+          "action": {
+            "type": "fill",
+            "args": [
+              "Email",
+              "ada@larder.example"
+            ]
+          },
+          "manual": false,
+          "describe": "Type \"ada@larder.example\" into the \"Email\" field",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 3,
+          "text": "I fill in \"Password\" with \"hunter2\"",
+          "keyword": "And",
+          "line": 13,
+          "action": {
+            "type": "fill",
+            "args": [
+              "Password",
+              "hunter2"
+            ]
+          },
+          "manual": false,
+          "describe": "Type \"hunter2\" into the \"Password\" field",
+          "expect": [],
+          "status": "not-run"
+        },
+        {
+          "n": 4,
+          "text": "I click \"Sign in\"",
+          "keyword": "And",
+          "line": 13,
+          "action": {
+            "type": "click",
+            "args": [
+              "Sign in"
+            ]
+          },
+          "manual": false,
+          "describe": "Click \"Sign in\"",
+          "expect": [
+            {
+              "text": "I should see \"Email or password is incorrect\"",
+              "line": 13,
+              "check": {
+                "type": "see",
+                "args": [
+                  "Email or password is incorrect"
+                ]
+              },
+              "manual": false,
+              "describe": "\"Email or password is incorrect\" is shown",
+              "status": "not-run"
+            },
+            {
+              "text": "I should not see \"Signed in as\"",
+              "line": 14,
+              "check": {
+                "type": "notSee",
+                "args": [
+                  "Signed in as"
+                ]
+              },
+              "manual": false,
+              "describe": "\"Signed in as\" is not shown",
+              "status": "not-run"
+            }
+          ],
+          "status": "not-run"
+        }
+      ],
+      "automatable": true,
+      "status": "not-run"
+    },
+    {
+      "id": "S7",
+      "name": "The sign-in form is pleasant to use",
+      "feature": "Sign in",
+      "file": "examples/account.md",
+      "line": 16,
+      "tags": [],
+      "raw": [
+        {
+          "text": "I am on the sign in page",
+          "kind": "given",
+          "keyword": "Given",
+          "line": 17,
+          "match": {
+            "type": "goto",
+            "args": [
+              "sign in"
+            ],
+            "role": "action"
+          }
+        },
+        {
+          "text": "The form is intuitive and loads quickly on a phone",
+          "kind": "then",
+          "keyword": "And",
+          "line": 18,
+          "match": null
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "text": "I am on the sign in page",
+          "keyword": "Given",
+          "line": 17,
+          "action": {
+            "type": "goto",
+            "args": [
+              "sign in"
+            ]
+          },
+          "manual": false,
+          "describe": "Open /sign-in",
+          "expect": [
+            {
+              "text": "The form is intuitive and loads quickly on a phone",
+              "line": 18,
+              "check": null,
+              "manual": true,
+              "describe": "The form is intuitive and loads quickly on a phone",
+              "status": "not-run"
+            }
+          ],
+          "status": "not-run"
+        }
+      ],
+      "automatable": false,
+      "status": "not-run"
+    }
+  ],
+  "totals": {
+    "scenarios": 7,
+    "passed": 0,
+    "failed": 0,
+    "manual": 0,
+    "notRun": 7,
+    "steps": 28,
+    "stepsPassed": 0,
+    "stepsFailed": 0,
+    "stepsManual": 0,
+    "stepsSkipped": 0,
+    "passRate": 0,
+    "ms": 0
+  },
+  "status": "not-run",
+  "headline": "2 of 7 scenarios need a human tester",
+  "context": "28 tester steps from 2 sources; 95% of the Given/When/Then lines match a known step, 2 lines need a person.",
+  "signoff": {
+    "recommendation": "Not run yet",
+    "detail": "This is the UAT script. Run it (uat-runner run) or work through it by hand, then sign."
+  },
+  "badge": {
+    "label": "UAT",
+    "message": "7 scenarios, not run",
+    "color": "lightgrey",
+    "url": "https://img.shields.io/badge/UAT-7%20scenarios%2C%20not%20run-lightgrey",
+    "markdown": "[![UAT: 7 scenarios, not run](https://img.shields.io/badge/UAT-7%20scenarios%2C%20not%20run-lightgrey)](https://github.com/yashkkapilesh/uat-runner)"
+  }
+}

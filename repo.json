@@ -1,0 +1,6 @@
+{
+  "name": "uat-runner",
+  "description": "From acceptance criteria to a recorded UAT run. Turns Gherkin or Markdown acceptance criteria into numbered UAT scripts and Playwright tests, runs them against your app, and writes an evidence pack: a screenshot per step, pass/fail per scenario, timestamps and a sign-off block. Local, deterministic, no API key.",
+  "topics": ["product-management", "uat", "user-acceptance-testing", "acceptance-criteria", "gherkin", "bdd", "playwright", "qa", "test-evidence", "business-analysis", "cli", "local-first"],
+  "homepage": ""
+}

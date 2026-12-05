@@ -1,0 +1,25 @@
+name: New step pattern or lint rule
+description: Propose a step phrase the runner should understand, or a new check on acceptance criteria.
+labels: [rule]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [Step pattern (action), Step pattern (assertion), Criteria lint rule]
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: Pattern or rule
+      description: The phrase (for example `I drag "A" onto "B"`) and the Playwright action or check it should map to. It must be matched by a regular expression, without an LLM.
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Should match / should not match
+      description: At least one step line of each, so we can add tests and avoid false matches.
+    validations:
+      required: true

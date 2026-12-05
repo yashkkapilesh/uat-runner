@@ -1,0 +1,345 @@
+{
+  "tool": "uat-runner",
+  "version": "0.1.0",
+  "startedAt": "2026-12-05T14:02:40.999Z",
+  "finishedAt": "2026-12-05T14:02:47.680Z",
+  "baseUrl": "http://127.0.0.1:4178",
+  "browser": "chromium 158.0.8127.88",
+  "viewport": "1024x640",
+  "environment": "local demo",
+  "tester": "Priya Shah (QA)",
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "Add an item to the basket",
+      "startedAt": "2026-12-05T14:02:41.040Z",
+      "ms": 303,
+      "steps": [
+        {
+          "n": 1,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:41.040Z",
+          "expect": [],
+          "screenshot": "screenshots/S1-01.jpg",
+          "ms": 80
+        },
+        {
+          "n": 2,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:41.120Z",
+          "expect": [],
+          "screenshot": "screenshots/S1-02.jpg",
+          "ms": 83
+        },
+        {
+          "n": 3,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:41.203Z",
+          "expect": [
+            {
+              "status": "passed"
+            },
+            {
+              "status": "passed"
+            }
+          ],
+          "screenshot": "screenshots/S1-03.jpg",
+          "ms": 133
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "name": "Promo codes are not case-sensitive (code WELCOME10)",
+      "startedAt": "2026-12-05T14:02:41.376Z",
+      "ms": 486,
+      "steps": [
+        {
+          "n": 1,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:41.376Z",
+          "expect": [],
+          "screenshot": "screenshots/S2-01.jpg",
+          "ms": 77
+        },
+        {
+          "n": 2,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:41.453Z",
+          "expect": [],
+          "screenshot": "screenshots/S2-02.jpg",
+          "ms": 83
+        },
+        {
+          "n": 3,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:41.536Z",
+          "expect": [],
+          "screenshot": "screenshots/S2-03.jpg",
+          "ms": 117
+        },
+        {
+          "n": 4,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:41.653Z",
+          "expect": [],
+          "screenshot": "screenshots/S2-04.jpg",
+          "ms": 67
+        },
+        {
+          "n": 5,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:41.720Z",
+          "expect": [
+            {
+              "status": "passed"
+            }
+          ],
+          "screenshot": "screenshots/S2-05.jpg",
+          "ms": 133
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "name": "Promo codes are not case-sensitive (code welcome10)",
+      "startedAt": "2026-12-05T14:02:41.907Z",
+      "ms": 4516,
+      "steps": [
+        {
+          "n": 1,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:41.907Z",
+          "expect": [],
+          "screenshot": "screenshots/S3-01.jpg",
+          "ms": 64
+        },
+        {
+          "n": 2,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:41.971Z",
+          "expect": [],
+          "screenshot": "screenshots/S3-02.jpg",
+          "ms": 99
+        },
+        {
+          "n": 3,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:42.070Z",
+          "expect": [],
+          "screenshot": "screenshots/S3-03.jpg",
+          "ms": 124
+        },
+        {
+          "n": 4,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:42.194Z",
+          "expect": [],
+          "screenshot": "screenshots/S3-04.jpg",
+          "ms": 76
+        },
+        {
+          "n": 5,
+          "status": "failed",
+          "startedAt": "2026-12-05T14:02:42.270Z",
+          "expect": [
+            {
+              "status": "failed",
+              "error": "\"Promo WELCOME10 applied\" was not shown within 4s"
+            }
+          ],
+          "screenshot": "screenshots/S3-05.jpg",
+          "ms": 4149
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "name": "Place an order with a delivery slot",
+      "startedAt": "2026-12-05T14:02:46.455Z",
+      "ms": 518,
+      "steps": [
+        {
+          "n": 1,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:46.455Z",
+          "expect": [],
+          "screenshot": "screenshots/S4-01.jpg",
+          "ms": 64
+        },
+        {
+          "n": 2,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:46.519Z",
+          "expect": [],
+          "screenshot": "screenshots/S4-02.jpg",
+          "ms": 83
+        },
+        {
+          "n": 3,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:46.602Z",
+          "expect": [],
+          "screenshot": "screenshots/S4-03.jpg",
+          "ms": 116
+        },
+        {
+          "n": 4,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:46.718Z",
+          "expect": [],
+          "screenshot": "screenshots/S4-04.jpg",
+          "ms": 100
+        },
+        {
+          "n": 5,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:46.818Z",
+          "expect": [],
+          "screenshot": "screenshots/S4-05.jpg",
+          "ms": 50
+        },
+        {
+          "n": 6,
+          "status": "manual",
+          "startedAt": "2026-12-05T14:02:46.868Z",
+          "expect": [
+            {
+              "status": "passed"
+            },
+            {
+              "status": "passed"
+            },
+            {
+              "status": "manual"
+            }
+          ],
+          "screenshot": "screenshots/S4-06.jpg",
+          "ms": 100
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "name": "Sign in with valid details",
+      "startedAt": "2026-12-05T14:02:47.003Z",
+      "ms": 274,
+      "steps": [
+        {
+          "n": 1,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:47.003Z",
+          "expect": [],
+          "screenshot": "screenshots/S5-01.jpg",
+          "ms": 67
+        },
+        {
+          "n": 2,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:47.070Z",
+          "expect": [],
+          "screenshot": "screenshots/S5-02.jpg",
+          "ms": 66
+        },
+        {
+          "n": 3,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:47.136Z",
+          "expect": [],
+          "screenshot": "screenshots/S5-03.jpg",
+          "ms": 33
+        },
+        {
+          "n": 4,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:47.169Z",
+          "expect": [
+            {
+              "status": "passed"
+            }
+          ],
+          "screenshot": "screenshots/S5-04.jpg",
+          "ms": 99
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "name": "A wrong password shows a clear error",
+      "startedAt": "2026-12-05T14:02:47.309Z",
+      "ms": 230,
+      "steps": [
+        {
+          "n": 1,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:47.309Z",
+          "expect": [],
+          "screenshot": "screenshots/S6-01.jpg",
+          "ms": 60
+        },
+        {
+          "n": 2,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:47.369Z",
+          "expect": [],
+          "screenshot": "screenshots/S6-02.jpg",
+          "ms": 66
+        },
+        {
+          "n": 3,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:47.435Z",
+          "expect": [],
+          "screenshot": "screenshots/S6-03.jpg",
+          "ms": 34
+        },
+        {
+          "n": 4,
+          "status": "passed",
+          "startedAt": "2026-12-05T14:02:47.469Z",
+          "expect": [
+            {
+              "status": "passed"
+            },
+            {
+              "status": "passed"
+            }
+          ],
+          "screenshot": "screenshots/S6-04.jpg",
+          "ms": 66
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "name": "The sign-in form is pleasant to use",
+      "startedAt": "2026-12-05T14:02:47.573Z",
+      "ms": 67,
+      "steps": [
+        {
+          "n": 1,
+          "status": "manual",
+          "startedAt": "2026-12-05T14:02:47.573Z",
+          "expect": [
+            {
+              "status": "manual"
+            }
+          ],
+          "screenshot": "screenshots/S7-01.jpg",
+          "ms": 63
+        }
+      ]
+    }
+  ],
+  "pages": {},
+  "sources": [
+    {
+      "file": "examples/checkout.feature",
+      "text": "@shop\nFeature: Basket and checkout\n  As a Larder customer I want to fill a basket, use a promo code and book a delivery slot.\n\n  Background:\n    Given I am on the home page\n\n  Scenario: Add an item to the basket\n    When I click \"Add Oat milk\"\n    And I click \"Basket\"\n    Then I should see \"1 × Oat milk\"\n    And I should see \"Subtotal £1.80\"\n\n  Scenario Outline: Promo codes are not case-sensitive\n    When I click \"Add Sourdough loaf\"\n    And I click \"Basket\"\n    And I fill in \"Promo code\" with \"<code>\"\n    And I click \"Apply\"\n    Then I should see \"Promo WELCOME10 applied\"\n\n    Examples:\n      | code      |\n      | WELCOME10 |\n      | welcome10 |\n\n  Scenario: Place an order with a delivery slot\n    When I click \"Add Free-range eggs\"\n    And I click \"Basket\"\n    And I click \"Checkout\"\n    And I select \"Tomorrow, 8 to 10am\" from \"Delivery slot\"\n    And I click \"Place order\"\n    Then I should see \"Order confirmed\"\n    And the URL should contain \"/confirmation\"\n    And the receipt email arrives within 5 minutes\n"
+    },
+    {
+      "file": "examples/account.md",
+      "text": "# Sign in\n\nStory: as a returning customer I want to sign in so that my basket and orders are saved.\n\n## AC1: Sign in with valid details\n- Given I am on the sign in page\n- When I fill in \"Email\" with \"ada@larder.example\"\n- And I fill in \"Password\" with \"correct horse\"\n- And I click \"Sign in\"\n- Then I should see \"Signed in as ada@larder.example\"\n\n## AC2: A wrong password shows a clear error\nGiven I am on the sign in page, when I fill in \"Email\" with \"ada@larder.example\", and I fill in \"Password\" with \"hunter2\", and I click \"Sign in\", then I should see \"Email or password is incorrect\"\n- And I should not see \"Signed in as\"\n\n## AC3: The sign-in form is pleasant to use\n- Given I am on the sign in page\n- The form is intuitive and loads quickly on a phone\n"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+name: 'uat-runner'
+description: 'Run acceptance criteria (Gherkin or Markdown) against your app in a real browser and write a UAT evidence pack with a screenshot per step.'
+author: 'yashkkapilesh'
+branding:
+  icon: 'check-square'
+  color: 'orange'
+inputs:
+  criteria:
+    description: 'Space-separated .feature or .md files.'
+    required: true
+  base-url:
+    description: 'Address of the running app under test, e.g. http://localhost:3000.'
+    required: true
+  out-dir:
+    description: 'Folder for the evidence pack.'
+    required: false
+    default: 'uat-evidence'
+  browser:
+    description: 'chromium, firefox or webkit.'
+    required: false
+    default: 'chromium'
+  fail-under:
+    description: 'Fail when fewer than this % of scenarios pass. Empty = fail on any failed scenario.'
+    required: false
+    default: ''
+  tester:
+    description: 'Name printed on the sign-off line.'
+    required: false
+    default: 'CI'
+outputs:
+  evidence:
+    description: 'Path to evidence.html.'
+    value: ${{ steps.run.outputs.evidence }}
+runs:
+  using: 'composite'
+  steps:
+    - name: Install Playwright (optional peer of uat-runner)
+      shell: bash
+      env:
+        BROWSER: ${{ inputs.browser }}
+      run: |
+        npm install --no-save --no-audit --no-fund playwright
+        npx playwright install --with-deps "$BROWSER"
+    - id: run
+      name: Run UAT
+      shell: bash
+      env:
+        CRITERIA: ${{ inputs.criteria }}
+        BASE_URL: ${{ inputs.base-url }}
+        OUT_DIR: ${{ inputs.out-dir }}
+        BROWSER: ${{ inputs.browser }}
+        FAIL_UNDER: ${{ inputs.fail-under }}
+        TESTER: ${{ inputs.tester }}
+      run: |
+        set +e
+        args=(run $CRITERIA --base-url "$BASE_URL" --out-dir "$OUT_DIR" --browser "$BROWSER" --tester "$TESTER" --env "CI" --no-color)
+        if [ -n "$FAIL_UNDER" ]; then args+=(--fail-under "$FAIL_UNDER"); fi
+        node "$GITHUB_ACTION_PATH/bin/uat-runner.js" "${args[@]}"
+        code=$?
+        echo "evidence=$OUT_DIR/evidence.html" >> "$GITHUB_OUTPUT"
+        if [ -f "$OUT_DIR/evidence.md" ]; then cat "$OUT_DIR/evidence.md" >> "$GITHUB_STEP_SUMMARY"; fi
+        exit $code

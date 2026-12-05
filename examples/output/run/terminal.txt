@@ -1,0 +1,26 @@
+
+  uat-runner  examples/checkout.feature + examples/account.md
+  Run on 5 Dec 2026, 14:02:40 to 14:02:47 UTC. Chromium 158 at 1024x640
+  against http://127.0.0.1:4178 (local demo).
+
+  4/7  1 of 7 scenarios failed UAT
+  "Promo codes are not case-sensitive (welcome10)" failed at step 5: "Promo
+  WELCOME10 applied" was not shown. 4 passed, 2 scenarios need a human check.
+
+      Result   Scenario                                          Steps    Took
+  S1  PASS     Add an item to the basket                             3   303ms
+  S2  PASS     Promo codes are not case-sensitive (WELCOME10)        5   486ms
+  S3  FAIL     Promo codes are not case-sensitive (welcome10)        5    4.5s
+               step 5, Click "Apply": "Promo WELCOME10 applied" was not shown
+  S4  CHECK    Place an order with a delivery slot                   6   518ms
+               by hand, step 6: the receipt email arrives within 5 minutes
+  S5  PASS     Sign in with valid details                            4   274ms
+  S6  PASS     A wrong password shows a clear error                  4   230ms
+  S7  CHECK    The sign-in form is pleasant to use                   1    67ms
+               by hand, step 1: The form is intuitive and loads quickly on a…
+
+  Criteria checks  0 errors, 2 warnings, 2 notes
+    account.md:16     "The sign-in form is pleasant to use" has no When step
+    account.md:18     "The form is intuitive and loads quickly on a phone" uses…
+
+  Sign-off  Not ready for sign-off

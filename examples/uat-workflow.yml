@@ -1,0 +1,24 @@
+# Example: run UAT on every pull request against a preview of your app.
+# Copy to .github/workflows/uat.yml and adjust the start command and criteria paths.
+name: UAT
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  uat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: npm ci && (npm start &) && npx wait-on http://localhost:3000
+      - uses: yashkkapilesh/uat-runner@v0.1.0
+        with:
+          criteria: docs/acceptance/checkout.feature docs/acceptance/sign-in.md
+          base-url: http://localhost:3000
+          tester: CI on ${{ github.head_ref }}
+      # Keep the evidence pack: add your pinned upload-artifact step here, uploading uat-evidence/
+      # (it holds evidence.html, run.json, card.svg and screenshots/). The step summary already
+      # shows the Markdown version.

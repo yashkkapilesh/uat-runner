@@ -1,0 +1,24 @@
+
+  uat-runner  examples/checkout.feature + examples/account.md
+  UAT script from checkout.feature and account.md. Not run yet.
+
+  5/7  2 of 7 scenarios need a human tester
+  28 tester steps from 2 sources; 95% of the Given/When/Then lines match a
+  known step, 2 lines need a person.
+
+      Result   Scenario                                          Steps    Took
+  S1  NOT RUN  Add an item to the basket                             3        
+  S2  NOT RUN  Promo codes are not case-sensitive (WELCOME10)        5        
+  S3  NOT RUN  Promo codes are not case-sensitive (welcome10)        5        
+  S4  NOT RUN  Place an order with a delivery slot                   6        
+               by hand, step 6: the receipt email arrives within 5 minutes
+  S5  NOT RUN  Sign in with valid details                            4        
+  S6  NOT RUN  A wrong password shows a clear error                  4        
+  S7  NOT RUN  The sign-in form is pleasant to use                   1        
+               by hand, step 1: The form is intuitive and loads quickly on a…
+
+  Criteria checks  0 errors, 2 warnings, 2 notes
+    account.md:16     "The sign-in form is pleasant to use" has no When step
+    account.md:18     "The form is intuitive and loads quickly on a phone" uses…
+
+  Sign-off  Not run yet

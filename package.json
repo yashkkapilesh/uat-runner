@@ -1,0 +1,68 @@
+{
+  "name": "uat-runner",
+  "version": "0.1.0",
+  "description": "From acceptance criteria to a recorded UAT run. Turns Gherkin or Markdown acceptance criteria into numbered UAT scripts and Playwright tests, runs them when Playwright is installed, and writes an HTML evidence pack with a screenshot per step, timestamps and a sign-off block. Local, deterministic, no API key.",
+  "type": "module",
+  "bin": {
+    "uat-runner": "bin/uat-runner.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./render": "./src/render/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "skill/",
+    "examples/*.feature",
+    "examples/*.md",
+    "examples/demo-app/",
+    "examples/output/run/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.40"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint": "node scripts/lint.js",
+    "demo": "node bin/uat-runner.js demo",
+    "examples": "node scripts/build-examples.js",
+    "demo-app": "node bin/uat-runner.js demo-app"
+  },
+  "keywords": [
+    "uat",
+    "user-acceptance-testing",
+    "acceptance-criteria",
+    "gherkin",
+    "bdd",
+    "playwright",
+    "qa",
+    "evidence",
+    "product-management",
+    "business-analysis",
+    "cli",
+    "local-first"
+  ],
+  "author": "yashkkapilesh",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yashkkapilesh/uat-runner.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yashkkapilesh/uat-runner/issues"
+  },
+  "homepage": "https://github.com/yashkkapilesh/uat-runner#readme"
+}
