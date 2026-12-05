@@ -1,3 +1,4 @@
+import { enhanceHtml } from './presentation.js';
 // The evidence pack: one self-contained HTML file. A kraft-envelope field holds the finding, the key
 // figures and the evidence board (a scenario index card per row, Polaroid screenshots pinned on red
 // string, PASS/FAIL tags); below on white: the step log, failure evidence, criteria checks and the
@@ -193,7 +194,7 @@ function commentaryBlock(r) {
  * @param {Report} r
  * @returns {string}
  */
-export function renderHtml(r) {
+function raw_renderHtml(r) {
   const ran = Boolean(r.run);
   const title = `${r.headline}: ${TOOL}`;
   const sources = r.sources.map(shortFile).join(' + ');
@@ -356,3 +357,5 @@ h1{font-size:34px}.hero-n{font-size:72px}.figs dd{font-size:30px}.figs{display:g
 @media print{.kraft{-webkit-print-color-adjust:exact;print-color-adjust:exact}.strip-wrap{overflow:visible}.row{break-inside:avoid}}
 `;
 }
+
+export function renderHtml(...args) { return enhanceHtml(raw_renderHtml(...args)); }
