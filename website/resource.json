@@ -1,0 +1,17 @@
+{
+  "id": "uat-runner",
+  "title": "UAT Runner",
+  "category": "requirements-specs",
+  "summary": "Turn acceptance criteria into an evidence pack.",
+  "useCase": "Convert Gherkin or Markdown acceptance criteria into tester scripts and Playwright tests, optionally execute supported steps and capture evidence for sign-off.",
+  "output": "Numbered UAT scripts, generated tests, per-step screenshots, run results, manual-check flags, timestamps and an HTML evidence pack with a sign-off block.",
+  "platform": "Node CLI + optional Playwright",
+  "type": "tool",
+  "rank": -54,
+  "helpers": [],
+  "image": "assets/tools/uat-runner-900.webp",
+  "imageAlt": "Conceptual editorial cover for UAT Runner.",
+  "repository": "https://github.com/yashkkapilesh/uat-runner",
+  "download": "downloads/tools/uat-runner-source.zip",
+  "page": "resources/uat-runner.html"
+}
